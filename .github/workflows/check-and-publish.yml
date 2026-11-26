@@ -1,8 +1,6 @@
 name: Check council vacancies and publish
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '23 7 * * *'
   push:
     branches: [main]
     paths: ['site/**', 'config/**', 'cmd/**', 'internal/**', 'go.mod', 'go.sum', '.github/workflows/check-and-publish.yml']
