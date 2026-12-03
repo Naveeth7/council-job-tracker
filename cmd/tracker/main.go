@@ -34,6 +34,7 @@ func run() error {
 	config := f.String("config", "config/councils.csv", "Council CSV")
 	out := f.String("out", "site/jobs.json", "Public report")
 	statePath := f.String("state", ".state/state.json", "Local state if TiDB is not configured")
+	checkStorage := f.Bool("check-storage", false, "Verify persistent history can be read and saved without scanning")
 	limit := f.Int("limit", 0, "Check only the first N configured councils; for local testing")
 	if e := f.Parse(os.Args[1:]); e != nil {
 		return e
@@ -67,6 +68,9 @@ func run() error {
 	state, e := store.Load(ctx)
 	if e != nil {
 		return e
+	}
+	if *checkStorage {
+		return store.Save(ctx, state)
 	}
 	scanner := tracker.NewScanner()
 	scanner.OnCheck = func(c tracker.Check) {

@@ -37,6 +37,7 @@ jobs:
           if [ -z "$TIDB_HOST" ]; then
             echo '::warning::TiDB is not configured. Publishing the initial dashboard without running the checker.'
           else
+            go run ./cmd/tracker -check-storage
             go run ./cmd/tracker
           fi
       - uses: actions/configure-pages@v5

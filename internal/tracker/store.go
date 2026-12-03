@@ -80,7 +80,7 @@ func (s *Store) Load(ctx context.Context) (State, error) {
 	var b []byte
 	var e error
 	if s.db != nil {
-		e = s.db.QueryRowContext(ctx, "SELECT payload FROM tracker_state WHERE id=1").Scan(&b)
+		b, e = s.loadDatabase(ctx)
 		if errors.Is(e, sql.ErrNoRows) {
 			return state, nil
 		}
@@ -110,11 +110,7 @@ func (s *Store) Save(ctx context.Context, state State) error {
 		return e
 	}
 	if s.db != nil {
-		_, e = s.db.ExecContext(ctx, "INSERT INTO tracker_state(id,payload) VALUES(1,?) ON DUPLICATE KEY UPDATE payload=VALUES(payload)", string(b))
-		if e != nil {
-			return errors.New("could not save TiDB job history")
-		}
-		return nil
+		return s.saveDatabase(ctx, b)
 	}
 	if strings.TrimSpace(s.file) == "" {
 		return errors.New("state file is required")
