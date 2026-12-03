@@ -3,5 +3,5 @@
 .env.*
 !.env.example
 import-review.csv
-tracker
+/tracker
 *.zip

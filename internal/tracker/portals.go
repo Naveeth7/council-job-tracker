@@ -215,14 +215,40 @@ func jgpDetail(n *html.Node, raw, council string) []Job {
 	fields := map[string]string{}
 	title, desc, posted := "", "", ""
 	walk(n, func(x *html.Node) {
-		if hasClass(x, "vacancy/header") {
+		if hasClass(x, "vacancy-title") {
+			walk(x, func(h *html.Node) {
+				if h.Data == "h1" {
+					title = text(h)
+				}
+			})
+		}
+		if hasClass(x, "vacancy/header") || hasClass(x, "vacancy.header") {
 			walk(x, func(h *html.Node) {
 				if h.Data == "h2" {
 					title = text(h)
 				}
 			})
 		}
-		if hasClass(x, "vacancy/details") {
+		if hasClass(x, "vacancy-view-section") && desc == "" && !strings.HasPrefix(text(x), "How to apply") {
+			desc = text(x)
+		}
+		if hasClass(x, "vacancy-properties") {
+			walk(x, func(li *html.Node) {
+				if li.Data != "li" {
+					return
+				}
+				var label string
+				walk(li, func(a *html.Node) {
+					if a.Data == "strong" && label == "" {
+						label = text(a)
+					}
+				})
+				if label != "" {
+					fields[label] = strings.TrimSpace(strings.TrimPrefix(text(li), label))
+				}
+			})
+		}
+		if hasClass(x, "vacancy/details") || hasClass(x, "vacancy.details") {
 			desc = text(x)
 		}
 		if hasClass(x, "row") {
@@ -262,8 +288,24 @@ func tribePadDetail(n *html.Node, raw, council string) []Job {
 		if x.Data == "h1" {
 			title = text(x)
 		}
-		if attr(x, "id") == "job_main" {
+		if attr(x, "id") == "job_main" || hasClass(x, "job-advert-content") {
 			desc = text(x)
+		}
+		if hasClass(x, "job_details_table") {
+			walk(x, func(row *html.Node) {
+				if !hasClass(row, "row") {
+					return
+				}
+				var cells []string
+				for y := row.FirstChild; y != nil; y = y.NextSibling {
+					if y.Type == html.ElementNode {
+						cells = append(cells, text(y))
+					}
+				}
+				if len(cells) == 2 {
+					fields[strings.TrimSuffix(strings.TrimSpace(cells[0]), ":")] = strings.TrimSpace(cells[1])
+				}
+			})
 		}
 		if hasClass(x, "job-details-overview") {
 			walk(x, func(li *html.Node) {

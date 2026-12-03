@@ -28,7 +28,7 @@ type Scanner struct {
 
 func NewScanner() *Scanner {
 	jar, _ := cookiejar.New(nil)
-	return &Scanner{Client: &http.Client{Timeout: 25 * time.Second, Jar: jar}, Delay: 500 * time.Millisecond, MaxPages: 20, MaxJobs: 300, robots: map[string]*robotstxt.RobotsData{}}
+	return &Scanner{Client: &http.Client{Timeout: 25 * time.Second, Jar: jar}, Delay: 500 * time.Millisecond, MaxPages: 100, MaxJobs: 1000, robots: map[string]*robotstxt.RobotsData{}}
 }
 func (s *Scanner) allowed(ctx context.Context, raw string) error {
 	u, e := url.Parse(raw)
@@ -84,7 +84,7 @@ func (s *Scanner) allowed(ctx context.Context, raw string) error {
 }
 func securityChallenge(b []byte) bool {
 	lower := strings.ToLower(string(b))
-	return strings.Contains(lower, "mhr cloud services | challenge") || strings.Contains(lower, "verify you are human") || strings.Contains(lower, "we just need to confirm you're a real person")
+	return strings.Contains(lower, "/.well-known/sgcaptcha/") || strings.Contains(lower, "cf-chl-") || strings.Contains(lower, "mhr cloud services | challenge") || strings.Contains(lower, "verify you are human") || strings.Contains(lower, "we just need to confirm you're a real person")
 }
 func (s *Scanner) data(ctx context.Context, raw string) ([]byte, error) {
 	return s.requestData(ctx, raw, nil, nil)
@@ -172,6 +172,18 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 	if !c.Confirmed {
 		return fail("needs_verification", "Confirm the supplied link belongs to this council, then set confirmed=true.")
 	}
+	if c.Adapter == "sap" && strings.Contains(c.URL, "cityoflondon.jobs.hr.cloud.sap/") {
+		return s.scanSAPModern(ctx, c)
+	}
+	if c.Adapter == "devon" {
+		return s.scanDevon(ctx, c)
+	}
+	if c.Adapter == "workday" {
+		return s.scanWorkday(ctx, c)
+	}
+	if c.Adapter == "eploy" {
+		return s.scanEploy(ctx, c)
+	}
 	if c.Adapter == "oleeo" {
 		return s.scanOleeo(ctx, c)
 	}
@@ -184,7 +196,7 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 	if c.Adapter == "itrent" {
 		return s.scanITrent(ctx, c)
 	}
-	if c.Adapter != "myjobscotland" && c.Adapter != "talentsoft" && c.Adapter != "wmjobs" && c.Adapter != "jobtrain" && c.Adapter != "hireserve" && c.Adapter != "tribepad" && c.Adapter != "jgp" && c.Adapter != "bucks" && c.Adapter != "ceredigion" && c.Adapter != "castlepoint" && c.Adapter != "oleeo" && c.Adapter != "cardiff" && c.Adapter != "engageats" {
+	if c.Adapter != "sap" && c.Adapter != "essex" && c.Adapter != "myjobscotland" && c.Adapter != "talentsoft" && c.Adapter != "wmjobs" && c.Adapter != "jobtrain" && c.Adapter != "hireserve" && c.Adapter != "tribepad" && c.Adapter != "jgp" && c.Adapter != "bucks" && c.Adapter != "ceredigion" && c.Adapter != "castlepoint" && c.Adapter != "oleeo" && c.Adapter != "cardiff" && c.Adapter != "engageats" {
 		return fail("manual_check", "This recruitment platform needs a tested connector. Open the careers page for now.")
 	}
 	next := c.URL
@@ -229,6 +241,9 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 			break
 		}
 		ls := links(n, next, c.Adapter)
+		if c.Adapter == "sap" || c.Adapter == "essex" {
+			ls = expandedLinks(n, next, c.Adapter)
+		}
 		if c.Adapter == "jgp" && strings.Contains(strings.ToLower(text(n)), "no vacancies") {
 			confirmedEmpty = true
 		}
@@ -268,6 +283,9 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 			continue
 		}
 		jobs := parseJobs(n, raw, c.Name)
+		if c.Adapter == "sap" && len(jobs) == 0 {
+			jobs = semanticJob(n, raw, c.Name)
+		}
 		if c.Adapter == "tribepad" && len(jobs) == 0 {
 			jobs = tribePadDetail(n, raw, c.Name)
 		}

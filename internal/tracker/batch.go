@@ -40,7 +40,7 @@ func (s *Scanner) scanBatch(ctx context.Context, councils []Council) []councilRe
 	tasks := make(chan []int)
 	var wg sync.WaitGroup
 	var callback sync.Mutex
-	workers := 4
+	workers := 8
 	if len(groups) < workers {
 		workers = len(groups)
 	}
