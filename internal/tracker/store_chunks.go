@@ -102,55 +102,34 @@ func decodeHistory(rows [][]byte) ([]byte, error) {
 }
 
 func (s *Store) loadDatabase(ctx context.Context) ([]byte, error) {
-	tx, e := s.db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
+	// A single SELECT uses one database snapshot for the manifest and all chunks.
+	result, e := s.db.QueryContext(ctx, "SELECT id,payload FROM tracker_state ORDER BY id")
 	if e != nil {
-		return nil, e
+		return nil, storageFailure(e)
 	}
-	defer tx.Rollback()
-	var first []byte
-	if e = tx.QueryRowContext(ctx, "SELECT payload FROM tracker_state WHERE id=1").Scan(&first); e != nil {
-		return nil, e
-	}
-	var manifest historyEnvelope
-	if e = json.Unmarshal(first, &manifest); e != nil {
-		return nil, e
-	}
-	rows := [][]byte{first}
-	if manifest.Encoding != "" {
-		if manifest.Chunks < 1 || manifest.Chunks > 1024 {
+	defer result.Close()
+	var rows [][]byte
+	for result.Next() {
+		var id int
+		var b []byte
+		if e = result.Scan(&id, &b); e != nil {
+			return nil, e
+		}
+		if id != len(rows)+1 {
+			return nil, errors.New("missing history chunk")
+		}
+		rows = append(rows, b)
+		if len(rows) > 1025 {
 			return nil, errors.New("invalid history chunk count")
 		}
-		result, e := tx.QueryContext(ctx, "SELECT id,payload FROM tracker_state WHERE id>=2 AND id<=? ORDER BY id", manifest.Chunks+1)
-		if e != nil {
-			return nil, e
-		}
-		for result.Next() {
-			var id int
-			var b []byte
-			if e = result.Scan(&id, &b); e != nil {
-				result.Close()
-				return nil, e
-			}
-			if id != len(rows)+1 {
-				result.Close()
-				return nil, errors.New("missing history chunk")
-			}
-			rows = append(rows, b)
-		}
-		e = result.Err()
-		result.Close()
-		if e != nil {
-			return nil, e
-		}
 	}
-	b, e := decodeHistory(rows)
-	if e != nil {
+	if e = result.Err(); e != nil {
 		return nil, e
 	}
-	if e = tx.Commit(); e != nil {
-		return nil, e
+	if len(rows) == 0 {
+		return nil, sql.ErrNoRows
 	}
-	return b, nil
+	return decodeHistory(rows)
 }
 
 func storageFailure(e error) error {
