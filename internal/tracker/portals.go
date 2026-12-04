@@ -215,7 +215,7 @@ func jgpDetail(n *html.Node, raw, council string) []Job {
 	fields := map[string]string{}
 	title, desc, posted := "", "", ""
 	walk(n, func(x *html.Node) {
-		if hasClass(x, "vacancy-title") || hasClass(x, "vacancy-view") {
+		if hasClass(x, "vacancy-title") || hasClass(x, "vacancy-view") || hasClass(x, "vacancy-intro") {
 			walk(x, func(h *html.Node) {
 				if h.Data == "h1" {
 					title = text(h)
@@ -253,6 +253,51 @@ func jgpDetail(n *html.Node, raw, council string) []Job {
 		}
 		if hasClass(x, "vacancy/details") || hasClass(x, "vacancy.details") {
 			desc = text(x)
+		}
+		if hasClass(x, "vacancy-details") && hasClass(x, "p") {
+			for y := x.FirstChild; y != nil; y = y.NextSibling {
+				if y.Data != "strong" || y.NextSibling == nil || y.NextSibling.Type != html.TextNode {
+					continue
+				}
+				fields[text(y)] = strings.TrimSpace(y.NextSibling.Data)
+			}
+			for y := x.NextSibling; y != nil; y = y.NextSibling {
+				if y.Type != html.ElementNode {
+					continue
+				}
+				if hasClass(y, "vacancy-details") && !hasClass(y, "p") {
+					desc = text(y)
+				}
+				break
+			}
+		}
+		if hasClass(x, "AppFormRow") {
+			var label, value string
+			walk(x, func(y *html.Node) {
+				if hasClass(y, "AppFormLabel") {
+					label = text(y)
+				}
+				if hasClass(y, "AppFormReviewOutput") {
+					value = text(y)
+				}
+			})
+			if label != "" {
+				fields[label] = value
+			}
+		}
+		if hasClass(x, "AppFormPageHeader") && text(x) == "Vacancy Description" {
+			for y := x.NextSibling; y != nil; y = y.NextSibling {
+				if y.Type == html.ElementNode {
+					desc = text(y)
+					break
+				}
+			}
+			for y := x.Parent.PrevSibling; y != nil; y = y.PrevSibling {
+				if y.Data == "h2" {
+					title = text(y)
+					break
+				}
+			}
 		}
 		if hasClass(x, "row") {
 			var cells []string
