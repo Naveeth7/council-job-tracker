@@ -38,6 +38,7 @@ type Council struct {
 	Routes    string `json:"routes"`
 }
 type Job struct {
+	Councils    []string `json:"councils,omitempty"`
 	ID          string   `json:"id"`
 	Council     string   `json:"council"`
 	Employer    string   `json:"employer,omitempty"`

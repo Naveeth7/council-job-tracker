@@ -14,7 +14,7 @@ import (
 )
 
 var pagerEvent = regexp.MustCompile(`^javascript:__doPostBack\('([^']+)','([^']*)'\)`)
-var eployPath = regexp.MustCompile(`(?i)^/vacancies/[0-9]+/[^/]+\.html$`)
+var eployPath = regexp.MustCompile(`(?i)^(?:/apply)?/vacancies/[0-9]+/[^/]+\.html$`)
 
 func eployNext(n *html.Node) url.Values {
 	var event []string

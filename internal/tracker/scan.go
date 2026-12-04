@@ -175,6 +175,9 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 	if c.Adapter == "sap" && strings.Contains(c.URL, "cityoflondon.jobs.hr.cloud.sap/") {
 		return s.scanSAPModern(ctx, c)
 	}
+	if c.Adapter == "ealing" {
+		return s.scanEaling(ctx, c)
+	}
 	if c.Adapter == "devon" {
 		return s.scanDevon(ctx, c)
 	}
@@ -196,7 +199,7 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 	if c.Adapter == "itrent" {
 		return s.scanITrent(ctx, c)
 	}
-	if c.Adapter != "sap" && c.Adapter != "essex" && c.Adapter != "myjobscotland" && c.Adapter != "talentsoft" && c.Adapter != "wmjobs" && c.Adapter != "jobtrain" && c.Adapter != "hireserve" && c.Adapter != "tribepad" && c.Adapter != "jgp" && c.Adapter != "bucks" && c.Adapter != "ceredigion" && c.Adapter != "castlepoint" && c.Adapter != "oleeo" && c.Adapter != "cardiff" && c.Adapter != "engageats" {
+	if c.Adapter != "haringey" && c.Adapter != "hackney" && c.Adapter != "middevon" && c.Adapter != "sap" && c.Adapter != "essex" && c.Adapter != "myjobscotland" && c.Adapter != "talentsoft" && c.Adapter != "wmjobs" && c.Adapter != "jobtrain" && c.Adapter != "hireserve" && c.Adapter != "tribepad" && c.Adapter != "jgp" && c.Adapter != "bucks" && c.Adapter != "ceredigion" && c.Adapter != "castlepoint" && c.Adapter != "oleeo" && c.Adapter != "cardiff" && c.Adapter != "engageats" {
 		return fail("manual_check", "This recruitment platform needs a tested connector. Open the careers page for now.")
 	}
 	next := c.URL
@@ -241,6 +244,9 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 			break
 		}
 		ls := links(n, next, c.Adapter)
+		if c.Adapter == "haringey" || c.Adapter == "hackney" || c.Adapter == "middevon" {
+			ls = councilPageLinks(n, next, c.Adapter)
+		}
 		if c.Adapter == "sap" || c.Adapter == "essex" {
 			ls = expandedLinks(n, next, c.Adapter)
 		}
@@ -283,6 +289,9 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 			continue
 		}
 		jobs := parseJobs(n, raw, c.Name)
+		if c.Adapter == "haringey" || c.Adapter == "hackney" || c.Adapter == "middevon" {
+			jobs = councilPageDetail(n, raw, c)
+		}
 		if c.Adapter == "sap" && len(jobs) == 0 {
 			jobs = semanticJob(n, raw, c.Name)
 		}
@@ -382,6 +391,7 @@ func (s *Scanner) Run(ctx context.Context, councils []Council, state *State, now
 			report.Jobs = append(report.Jobs, j)
 		}
 	}
+	report.Jobs = sharedPortalJobs(report.Jobs, councils)
 	sort.Slice(report.Jobs, func(i, j int) bool { return report.Jobs[i].FirstSeen > report.Jobs[j].FirstSeen })
 	return report
 }

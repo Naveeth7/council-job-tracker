@@ -59,7 +59,7 @@ func (s *Scanner) scanITrent(ctx context.Context, c Council) ([]Job, Check) {
 	}
 	// The public search page creates an anonymous session. Keep it in memory only.
 	walk(n, func(x *html.Node) {
-		if x.Data != "form" || !strings.EqualFold(attr(x, "id"), "ETREC179GF") {
+		if x.Data != "form" || !(strings.EqualFold(attr(x, "id"), "ETREC179GF") || strings.EqualFold(attr(x, "id"), "ETREC105GF")) {
 			return
 		}
 		action, err := url.Parse(attr(x, "action"))

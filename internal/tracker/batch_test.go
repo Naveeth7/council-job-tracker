@@ -66,3 +66,20 @@ func TestBatchParallelHostsKeepSameHostSequential(t *testing.T) {
 		}
 	}
 }
+
+func TestBatchReusesIdenticalJointPortal(t *testing.T) {
+	s := fixtureScanner(map[string]string{"/jobs": `<a href="/jobs/cook">Cook</a>`, "/jobs/cook": `<script type="application/ld+json">{"@type":"JobPosting","title":"Cook","description":"Prepare food"}</script>`})
+	reads := 0
+	original := s.Client.Transport
+	s.Client.Transport = fixtureTransport(func(r *http.Request) (*http.Response, error) {
+		if r.URL.Path == "/jobs/cook" {
+			reads++
+		}
+		return original.RoundTrip(r)
+	})
+	cs := []Council{{Name: "One", URL: "https://shared.example/jobs", Adapter: "myjobscotland", Confirmed: true}, {Name: "Two", URL: "https://shared.example/jobs", Adapter: "myjobscotland", Confirmed: true}}
+	result := s.scanBatch(context.Background(), cs)
+	if reads != 1 || result[0].jobs[0].Council != "One" || result[1].jobs[0].Council != "Two" || result[0].jobs[0].ID == result[1].jobs[0].ID {
+		t.Fatal(reads, result)
+	}
+}

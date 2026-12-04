@@ -128,7 +128,7 @@ func (s *Scanner) publicPortalLinks(ctx context.Context, c Council) ([]string, m
 				seen[raw] = true
 				found++
 				// This portal serves two councils. Only the Cannock-branded cards belong here.
-				if !cannock {
+				if strings.EqualFold(base.Hostname(), "staffordandcannockjobs.engageats.co.uk") && !cannock {
 					return
 				}
 				urls = append(urls, raw)

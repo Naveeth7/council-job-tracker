@@ -80,56 +80,56 @@ Leeds City Council,https://ce0992li.webitrent.com/ce0992li_webrecruitment/wrd/ru
 Leicester City Council,https://jobs.leicester.gov.uk/find-job/search-jobs,manual,True,Career source researched 2026-11-02; rechecked 2026-12-03. Portal may also advertise school/partner roles; verify the employer in each advert.,Skilled Worker
 Leicestershire County Council,https://eism.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/lcc,oracle,True,Career source researched 2026-11-02; rechecked 2026-12-03. Portal may also advertise school/partner roles; verify the employer in each advert.,Skilled Worker
 Lincolnshire County Council,https://careers.lincolnshire.gov.uk/jobs/search,tribepad,True,Career source researched 2026-11-02; rechecked 2026-12-03. Portal may also advertise school/partner roles; verify the employer in each advert.,Skilled Worker
-Liverpool City Council,,manual,False,,Skilled Worker
-London Borough Haringey,,manual,False,,Skilled Worker
-London Borough of Barking & Dagenham,,manual,False,,Skilled Worker
-London Borough of Barnet,,manual,False,,Skilled Worker
-London Borough of Bexley,,manual,False,,Skilled Worker
-London Borough of Bromley,,manual,False,,Skilled Worker
-London Borough of Camden,,manual,False,,Skilled Worker
-London Borough of Ealing,,manual,False,,Skilled Worker
-London Borough of Enfield,,manual,False,,Skilled Worker
-London Borough of Hackney,,manual,False,,Skilled Worker
-London Borough of Hammersmith and Fulham,,manual,False,,Skilled Worker
-London Borough of Harrow,,manual,False,,Creative Worker; Skilled Worker
-London Borough of Havering,,manual,False,,Skilled Worker
-London Borough of Hillingdon,,manual,False,,Skilled Worker
-London Borough of Hounslow,,manual,False,,Skilled Worker
-London Borough of Islington,,manual,False,,Skilled Worker
-London Borough of Lambeth,,manual,False,,Skilled Worker
-London Borough of Lewisham,,manual,False,,Skilled Worker; Creative Worker
-London Borough of Merton,,manual,False,,Skilled Worker
-London Borough of Redbridge,,manual,False,,Skilled Worker
-London Borough of Richmond upon Thames,,manual,False,,Skilled Worker
-London Borough of Sutton,,manual,False,,Skilled Worker
-London Borough of Tower Hamlets,,manual,False,,Skilled Worker
-London Borough of Waltham Forest,,manual,False,,Skilled Worker
-London Borough Wandsworth,,manual,False,,Skilled Worker
-Luton Borough Council,,manual,False,,Skilled Worker
-Maidstone Borough Council,,manual,False,,Skilled Worker
-Manchester City Council,,manual,False,,Skilled Worker
-Medway Council,,manual,False,,Skilled Worker
-Mid Devon District Council,,manual,False,,Skilled Worker
-Midlothian Council,,manual,False,,Skilled Worker
-Milton Keynes Council,,manual,False,,Skilled Worker
-Monmouthshire County Council,,manual,False,,Skilled Worker
-Moray Council,,manual,False,,Skilled Worker
-Neath Port Talbot County Borough Council,,manual,False,,Skilled Worker
-New Forest District Council,,manual,False,,Skilled Worker
-Newark and Sherwood District Council,,manual,False,,Skilled Worker
-Newcastle City Council,,manual,False,,Skilled Worker
-Newham Council,,manual,False,,Skilled Worker
-Newport City Council,,manual,False,,Skilled Worker
-Norfolk County Council,,manual,False,,Skilled Worker
-North Devon Council,,manual,False,,Skilled Worker
-North East Lincolnshire Council,,manual,False,,Skilled Worker
-North Lanarkshire Council,,manual,False,,Skilled Worker
-North Somerset Council,,manual,False,,Skilled Worker
-North Tyneside Council,,manual,False,,Skilled Worker
-North Yorkshire Council,,manual,False,,Skilled Worker
-Northumberland County Council,,manual,False,,Skilled Worker
-Norwich City Council,,manual,False,,Skilled Worker
-Nottingham City Council,,manual,False,,Skilled Worker
+Liverpool City Council,https://jobs.liverpool.gov.uk/jobs/search,tribepad,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough Haringey,https://jobs.haringey.gov.uk/vacancies,haringey,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Barking & Dagenham,https://www.lbbd.gov.uk/jobs-and-careers-0,manual,true,Official council careers page. A tested connector or manual check is required; vacancies are not yet collected automatically.,Skilled Worker
+London Borough of Barnet,https://fa-exnu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1,oracle,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Bexley,https://recruitment.bexley.gov.uk/vacancies/vacancy-search-results.aspx,eploy,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Bromley,https://recruitmentbromley.engageats.co.uk/V2/Vacancy,engageats,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Camden,https://ecum.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2,oracle,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Ealing,https://recruitment.ealing.gov.uk/vacancies,ealing,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Enfield,https://careers.enfield.gov.uk/Home/Job,jobtrain,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Hackney,https://recruitment.hackney.gov.uk/job-search/,hackney,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Hammersmith and Fulham,https://careers.newjob.org.uk/LBHF/go/All-London-Borough-of-Hammersmith-&-Fulham-Jobs/3247601/,sap,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Harrow,https://jobs.harrow.gov.uk/careers-home/jobs,manual,true,Official council careers page. A tested connector or manual check is required; vacancies are not yet collected automatically.,Creative Worker; Skilled Worker
+London Borough of Havering,https://elfy.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX,oracle,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Hillingdon,https://jobs.hillingdon.gov.uk/vacancies/vacancy-search-results.aspx,eploy,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Hounslow,https://lbhouli.webitrent.com/lbhouli_webrecruitment/wrd/run/ETREC179GF.open?WVID=64487200ZM,itrent,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Islington,https://jobs.islington.gov.uk/vacancies/vacancy-search-results.aspx,eploy,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Lambeth,https://effe.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001,oracle,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Lewisham,https://efuy.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1,oracle,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker; Creative Worker
+London Borough of Merton,https://jobs.merton.gov.uk/vacancies.html,hireserve,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Redbridge,https://ce0320li.webitrent.com/ce0320li_webrecruitment/wrd/run/ETREC105GF.open?WVID=958433OaLq,itrent,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Richmond upon Thames,https://jobs.richmondandwandsworth.gov.uk/jobs/search,tribepad,true,"Official shared Richmond and Wandsworth recruitment portal. Includes joint-service, partner and school adverts; verify the employer in each advert.",Skilled Worker
+London Borough of Sutton,https://careers.sutton.gov.uk/jobs,manual,true,Official council careers page. A tested connector or manual check is required; vacancies are not yet collected automatically.,Skilled Worker
+London Borough of Tower Hamlets,https://www.jobs.towerhamlets.gov.uk/apply/vacancies/vacancy-search-results.aspx,eploy,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough of Waltham Forest,https://fa-evng-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LBWF,oracle,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+London Borough Wandsworth,https://jobs.richmondandwandsworth.gov.uk/jobs/search,tribepad,true,"Official shared Richmond and Wandsworth recruitment portal. Includes joint-service, partner and school adverts; verify the employer in each advert.",Skilled Worker
+Luton Borough Council,https://jobs.luton.gov.uk/v2/careers,tribepad,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Maidstone Borough Council,https://ce0648li.webitrent.com/ce0648li_webrecruitment/wrd/run/ETREC179GF.open?WVID=3808430IJX,itrent,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Manchester City Council,https://jobs.manchester.gov.uk/vacancies/vacancy-search-results.aspx,eploy,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Medway Council,https://jobs.medway.gov.uk/jobs/search,tribepad,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Mid Devon District Council,https://www.middevon.gov.uk/your-council/jobs/current-vacancies/,middevon,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Midlothian Council,https://myjobscotland.gov.uk/search-jobs?organisation=2620,myjobscotland,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Milton Keynes Council,https://careers.milton-keynes.gov.uk/jobs/search,tribepad,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Monmouthshire County Council,https://www.monmouthshire.gov.uk/jobs-employment-2/current-vacancies/current-vacancies-external/,manual,true,Official council careers page. A tested connector or manual check is required; vacancies are not yet collected automatically.,Skilled Worker
+Moray Council,https://myjobscotland.gov.uk/search-jobs?organisation=2633,myjobscotland,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Neath Port Talbot County Borough Council,https://ce0592li.webitrent.com/ce0592li_webrecruitment/wrd/run/ETREC179GF.open?WVID=6753951MmU,itrent,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+New Forest District Council,https://ce0395li.webitrent.com/ce0395li_webrecruitment/wrd/run/ETREC179GF.open?WVID=94255277Do,itrent,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Newark and Sherwood District Council,https://ce0799li.webitrent.com/ce0799li_webrecruitment/wrd/run/ETREC179GF.open?WVID=3373962BPM,itrent,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Newcastle City Council,https://new.newcastle.gov.uk/all-jobs,manual,true,Official council careers page. A tested connector or manual check is required; vacancies are not yet collected automatically.,Skilled Worker
+Newham Council,https://elyq.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX,oracle,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Newport City Council,https://recruitment.newport.gov.uk/ce0536li_webrecruitment/wrd/run/ETREC179GF.open?WVID=629712ckxc,itrent,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Norfolk County Council,https://fa-eqie-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1,oracle,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+North Devon Council,https://ce0498li.webitrent.com/ce0498li_webrecruitment/wrd/run/ETREC179GF.open?WVID=47164616B5,itrent,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+North East Lincolnshire Council,https://ce0552li.webitrent.com/ce0552li_webrecruitment/wrd/run/ETREC179GF.open?WVID=552861255F,itrent,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+North Lanarkshire Council,https://myjobscotland.gov.uk/search-jobs?organisation=2622,myjobscotland,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+North Somerset Council,https://jobs.n-somerset.gov.uk/ce0985li_webrecruitment/wrd/run/etrec179gf.open?wvid=385762Qh12,itrent,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+North Tyneside Council,https://www.northeastjobs.org.uk/northtynesidecouncil,manual,true,Official council careers page. A tested connector or manual check is required; vacancies are not yet collected automatically.,Skilled Worker
+North Yorkshire Council,https://nycjobs.engageats.co.uk/V2/Vacancy,engageats,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Northumberland County Council,https://jobsearch.northumberland.gov.uk/jobs/search,tribepad,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Norwich City Council,https://recruitment.norwich.gov.uk/vacancies.html,hireserve,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
+Nottingham City Council,https://eism.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/ncc/jobs,oracle,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
 Nottinghamshire County Council,,manual,False,,Skilled Worker
 Nuneaton and Bedworth Borough Council,,manual,False,,Skilled Worker
 Oldham Council,,manual,False,,Skilled Worker
