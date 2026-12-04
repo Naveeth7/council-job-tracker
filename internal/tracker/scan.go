@@ -175,6 +175,9 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 	if c.Adapter == "sap" && strings.Contains(c.URL, "cityoflondon.jobs.hr.cloud.sap/") {
 		return s.scanSAPModern(ctx, c)
 	}
+	if c.Adapter == "torbay" {
+		return s.scanTorbay(ctx, c)
+	}
 	if c.Adapter == "ealing" {
 		return s.scanEaling(ctx, c)
 	}

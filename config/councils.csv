@@ -180,28 +180,28 @@ Stockton on Tees Borough Council,https://www.stockton.gov.uk/job-vacancies/?sear
 Stoke-on-Trent City Council,https://www.stoke.gov.uk/jobs,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
 Suffolk County Council,https://eoce.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1004/pages/suffolk-county-council/,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
 Surrey County Council,https://recruitment.surreycc.gov.uk/v2/job/search,tribepad,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
-Swale Borough Council,,manual,False,,Skilled Worker
-Swindon Borough Council,,manual,False,,Skilled Worker
-Thanet District Council,,manual,False,,Skilled Worker
-The City of Edinburgh Council,,manual,False,,Skilled Worker
-The Highland Council,,manual,False,,Skilled Worker
-The Royal Borough of Kensington and Chelsea,,manual,False,,Skilled Worker
-Thurrock Borough Council,,manual,False,,Skilled Worker
-Torbay Council,,manual,False,,Skilled Worker
-Vale of Glamorgan Council,,manual,False,,Skilled Worker
-Wakefield Metropolitan District Council,,manual,False,,Skilled Worker
-Walsall Council,,manual,False,,Skilled Worker
-Warrington Borough Council,,manual,False,,Skilled Worker
-Warwickshire County Council,,manual,False,,Skilled Worker
-Watford Borough Council,,manual,False,,Skilled Worker
-Waverley Borough Council,,manual,False,,Skilled Worker
-West Berkshire District Council,,manual,False,,Skilled Worker
-West Lothian Council,,manual,False,,Skilled Worker
-West Northamptonshire Council,,manual,False,,Skilled Worker
-West Sussex County Council,,manual,False,,Skilled Worker
-Westminster City Council,,manual,False,,Skilled Worker
-Westmorland & Furness Council,,manual,False,,Skilled Worker
-Wiltshire Council,,manual,False,,Skilled Worker
-Wirral Council,,manual,False,,Skilled Worker
-Wokingham Borough Council,,manual,False,,Skilled Worker
-Worcestershire County Council,,manual,False,,Skilled Worker
+Swale Borough Council,https://ce0648li.webitrent.com/ce0648li_webrecruitment/wrd/run/ETREC105GF.open?WVID=7500050mCV,itrent,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Swindon Borough Council,https://jobs.swindon.gov.uk/,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Thanet District Council,https://ce0551li.webitrent.com/ce0551li_webrecruitment/wrd/run/ETREC179GF.open?WVID=3353121Vyj,itrent,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+The City of Edinburgh Council,https://iaghme.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs,oracle,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+The Highland Council,https://myjobscotland.gov.uk/search-jobs?organisation=2632,myjobscotland,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+The Royal Borough of Kensington and Chelsea,https://rbkc-iagrme.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs,oracle,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Thurrock Borough Council,https://www.thurrock.gov.uk/jobs-and-careers,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Torbay Council,https://jobs.torbay.gov.uk/jobs/,torbay,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Vale of Glamorgan Council,https://www.valeofglamorgan.gov.uk/en/our_council/jobs/index.aspx,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Wakefield Metropolitan District Council,https://wamdcli.webitrent.com/wamdcli_webrecruitment/wrd/run/ETREC179GF.open?WVID=oTu2507646,itrent,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Walsall Council,https://ejti.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WMBC/jobs,oracle,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Warrington Borough Council,https://www.warrington.gov.uk/jobs,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Warwickshire County Council,https://ce0242li.webitrent.com/ce0242li_webrecruitment/wrd/run/ETREC105GF.open?WVID=580773AtpY,itrent,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Watford Borough Council,https://careers.watford.gov.uk/Watford/Home,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Waverley Borough Council,https://ats-waverley.jgp.co.uk/vacancies,jgp,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+West Berkshire District Council,https://ce1000li.webitrent.com/ce1000li_webrecruitment/wrd/run/etrec179gf.open?wvid=252486050l,itrent,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+West Lothian Council,https://myjobscotland.gov.uk/search-jobs?organisation=2635,myjobscotland,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+West Northamptonshire Council,https://jobs.westnorthants.gov.uk/jobs/search/-1/,tribepad,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+West Sussex County Council,https://fa-epvt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/WSCC/jobs,oracle,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Westminster City Council,https://careers.newjob.org.uk/WCC/go/All-Westminster-City-Council-Jobs/3268701/,sap,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Westmorland & Furness Council,https://www.westmorlandandfurness.gov.uk/your-council/council-job-vacancies,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Wiltshire Council,https://fa-euxi-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/jobs,oracle,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Wirral Council,https://ats-wirraljobs.jgp.co.uk/vacancies,jgp,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Wokingham Borough Council,https://ats-wokinghamjobs.jgp.co.uk/vacancies,jgp,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Worcestershire County Council,https://worcestershire.wm-jobs.co.uk/v2/job/search/,tribepad,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
