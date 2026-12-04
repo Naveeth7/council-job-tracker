@@ -217,6 +217,8 @@ func advertisedTotal(n *html.Node) int {
 	return 0
 }
 
+var northeastJobPath = regexp.MustCompile(`^/job/[^/]+/[0-9]+/?$`)
+
 type pageLinks struct {
 	jobs []string
 	next string
@@ -235,6 +237,16 @@ func links(n *html.Node, base string, adapter string) pageLinks {
 			return
 		}
 		u := b.ResolveReference(ref)
+		if adapter == "northeastlist" && u.Host == "www.northeastjobs.org.uk" && northeastJobPath.MatchString(u.Path) {
+			u.Scheme = "https"
+			u.Fragment = ""
+			u.RawQuery = ""
+			if !seen[u.String()] && safeURL(u.String()) {
+				out.jobs = append(out.jobs, u.String())
+				seen[u.String()] = true
+			}
+			return
+		}
 		if u.Host != b.Host || !safeURL(u.String()) {
 			return
 		}
