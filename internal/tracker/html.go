@@ -241,7 +241,7 @@ func links(n *html.Node, base string, adapter string) pageLinks {
 		u.Fragment = ""
 		s := u.String()
 		p := strings.ToLower(u.Path)
-		isJob := (adapter == "jobdescription" && regexp.MustCompile(`^/[^/]+/jobdescription/[a-z0-9_-]+/?$`).MatchString(p)) || (adapter == "myjobscotland" && strings.Contains(p, "/jobs/") && strings.TrimSuffix(p, "/") != strings.TrimSuffix(b.Path, "/")) || (adapter == "talentsoft" && strings.HasPrefix(p, "/job/job-") && strings.HasSuffix(p, ".aspx")) || (adapter == "wmjobs" && strings.HasPrefix(p, "/job/")) || (adapter == "jobtrain" && strings.HasSuffix(p, "/job/jobdetail") && u.Query().Get("JobId") != "") || (adapter == "tribepad" && (strings.HasPrefix(p, "/jobs/job/") || (strings.HasSuffix(p, "/members/modules/job/detail.php") && u.Query().Get("record") != ""))) || (adapter == "jgp" && regexp.MustCompile(`^/vacancies/[0-9]+/?$`).MatchString(p)) || (adapter == "bucks" && regexp.MustCompile(`^/job_detail/[0-9]+/?$`).MatchString(p)) || (adapter == "ceredigion" && regexp.MustCompile(`^/jobs/req[0-9]+/?$`).MatchString(p)) || (adapter == "oleeo" && strings.Contains(p, "/opp/")) || (adapter == "castlepoint" && strings.EqualFold(u.Query().Get("fa"), "jobs.viewFormStartPage") && u.Query().Get("uidForm") != "")
+		isJob := (adapter == "derbyshire" && strings.HasSuffix(p, ".job")) || (adapter == "jobdescription" && regexp.MustCompile(`^/[^/]+/jobdescription/[a-z0-9_-]+/?$`).MatchString(p)) || (adapter == "myjobscotland" && strings.Contains(p, "/jobs/") && strings.TrimSuffix(p, "/") != strings.TrimSuffix(b.Path, "/")) || (adapter == "talentsoft" && strings.HasPrefix(p, "/job/job-") && strings.HasSuffix(p, ".aspx")) || (adapter == "wmjobs" && strings.HasPrefix(p, "/job/")) || (adapter == "jobtrain" && strings.HasSuffix(p, "/job/jobdetail") && u.Query().Get("JobId") != "") || (adapter == "tribepad" && (strings.HasPrefix(p, "/jobs/job/") || (strings.HasSuffix(p, "/members/modules/job/detail.php") && u.Query().Get("record") != ""))) || (adapter == "jgp" && regexp.MustCompile(`^/vacancies/[0-9]+/?$`).MatchString(p)) || (adapter == "bucks" && regexp.MustCompile(`^/job_detail/[0-9]+/?$`).MatchString(p)) || (adapter == "ceredigion" && regexp.MustCompile(`^/jobs/req[0-9]+/?$`).MatchString(p)) || (adapter == "oleeo" && strings.Contains(p, "/opp/")) || (adapter == "castlepoint" && strings.EqualFold(u.Query().Get("fa"), "jobs.viewFormStartPage") && u.Query().Get("uidForm") != "")
 		if isJob && !seen[s] {
 			out.jobs = append(out.jobs, s)
 			seen[s] = true
@@ -258,6 +258,14 @@ func links(n *html.Node, base string, adapter string) pageLinks {
 			isNext = true
 		}
 		if isNext {
+			if adapter == "derbyshire" {
+				q := u.Query()
+				if dep := b.Query().Get("dep"); dep != "" {
+					q.Set("dep", dep)
+				}
+				u.RawQuery = q.Encode()
+				s = u.String()
+			}
 			out.next = s
 		}
 	})

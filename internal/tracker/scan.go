@@ -202,7 +202,7 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 	if c.Adapter == "itrent" {
 		return s.scanITrent(ctx, c)
 	}
-	if c.Adapter != "jobdescription" && c.Adapter != "rother" && c.Adapter != "rushcliffe" && c.Adapter != "haringey" && c.Adapter != "hackney" && c.Adapter != "middevon" && c.Adapter != "sap" && c.Adapter != "essex" && c.Adapter != "myjobscotland" && c.Adapter != "talentsoft" && c.Adapter != "wmjobs" && c.Adapter != "jobtrain" && c.Adapter != "hireserve" && c.Adapter != "tribepad" && c.Adapter != "jgp" && c.Adapter != "bucks" && c.Adapter != "ceredigion" && c.Adapter != "castlepoint" && c.Adapter != "oleeo" && c.Adapter != "cardiff" && c.Adapter != "engageats" {
+	if c.Adapter != "derbyshire" && c.Adapter != "jobdescription" && c.Adapter != "rother" && c.Adapter != "rushcliffe" && c.Adapter != "haringey" && c.Adapter != "hackney" && c.Adapter != "middevon" && c.Adapter != "sap" && c.Adapter != "essex" && c.Adapter != "myjobscotland" && c.Adapter != "talentsoft" && c.Adapter != "wmjobs" && c.Adapter != "jobtrain" && c.Adapter != "hireserve" && c.Adapter != "tribepad" && c.Adapter != "jgp" && c.Adapter != "bucks" && c.Adapter != "ceredigion" && c.Adapter != "castlepoint" && c.Adapter != "oleeo" && c.Adapter != "cardiff" && c.Adapter != "engageats" {
 		return fail("manual_check", "This recruitment platform needs a tested connector. Open the careers page for now.")
 	}
 	next := c.URL
@@ -263,6 +263,14 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 			}
 			confirmedEmpty = total == 0 && strings.Contains(strings.ToLower(text(n)), "no jobs found")
 		}
+		if c.Adapter == "derbyshire" {
+			if total := derbyshireTotal(n); total < 0 {
+				partial = true
+			} else {
+				expectedTotal = max(total, expectedTotal)
+				confirmedEmpty = total == 0
+			}
+		}
 		if t := advertisedTotal(n); t > expectedTotal {
 			expectedTotal = t
 		}
@@ -299,6 +307,9 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 			continue
 		}
 		jobs := parseJobs(n, raw, c.Name)
+		if c.Adapter == "derbyshire" && len(jobs) == 0 {
+			jobs = derbyshireDetail(n, raw, c.Name)
+		}
 		if c.Adapter == "haringey" || c.Adapter == "hackney" || c.Adapter == "middevon" || c.Adapter == "rother" || c.Adapter == "rushcliffe" {
 			jobs = councilPageDetail(n, raw, c)
 		}
