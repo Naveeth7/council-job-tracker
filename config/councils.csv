@@ -130,56 +130,56 @@ North Yorkshire Council,https://nycjobs.engageats.co.uk/V2/Vacancy,engageats,tru
 Northumberland County Council,https://jobsearch.northumberland.gov.uk/jobs/search,tribepad,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
 Norwich City Council,https://recruitment.norwich.gov.uk/vacancies.html,hireserve,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
 Nottingham City Council,https://eism.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/ncc/jobs,oracle,true,Official council careers source researched 4 December 2026. Full scan coverage and any access limits are shown in the dashboard.,Skilled Worker
-Nottinghamshire County Council,,manual,False,,Skilled Worker
-Nuneaton and Bedworth Borough Council,,manual,False,,Skilled Worker
-Oldham Council,,manual,False,,Skilled Worker
-Orkney Islands Council,,manual,False,,Skilled Worker
-Oxfordshire County Council,,manual,False,,Skilled Worker
-Pembrokeshire County Council,,manual,False,,Skilled Worker
-Pendle Borough Council,,manual,False,,Skilled Worker
-Perth & Kinross Council,,manual,False,,Skilled Worker
-Peterborough City Council,,manual,False,,Skilled Worker
-Plymouth City Council,,manual,False,,Skilled Worker
-Pontypridd Town Council,,manual,False,,Skilled Worker
-Portsmouth Local Authority,,manual,False,,Skilled Worker
-Reading Borough Council,,manual,False,,Skilled Worker
-Reigate and Banstead Borough Council,,manual,False,,Skilled Worker
-Renfrewshire Council,,manual,False,,Skilled Worker
-Rhondda Cynon Taf County Borough Council,,manual,False,,Skilled Worker
-RMBC Council,,manual,False,,Skilled Worker
-Rochdale Borough Council,,manual,False,,Skilled Worker
-Rother District Council,,manual,False,,Skilled Worker
-Royal Borough of Kingston upon Thames,,manual,False,,Skilled Worker
-Royal Borough of Windsor and Maidenhead,,manual,False,,Skilled Worker
-Rushcliffe Borough Council,,manual,False,,Skilled Worker
-Rushmoor Borough Council,,manual,False,,Skilled Worker
-Rutland County Council,,manual,False,,Skilled Worker
-Salford City Council,,manual,False,,Creative Worker; Skilled Worker
-Scottish Borders Council,,manual,False,,Skilled Worker
-Sefton Metropolitan Borough Council,,manual,False,,Skilled Worker
-Sheffield City Council,,manual,False,,Skilled Worker
-Shetland Islands Council,,manual,False,,Skilled Worker
-Slough Borough Council,,manual,False,,Skilled Worker
-Solihull Metropolitan Borough Council,,manual,False,,Skilled Worker
-Somerset Council,,manual,False,,Skilled Worker
-South Ayrshire Council,,manual,False,,Skilled Worker
-South Derbyshire District Council,,manual,False,,Skilled Worker
-South Gloucestershire Council,,manual,False,,Skilled Worker
-South Ribble Borough Council,,manual,False,,Skilled Worker
-South Tyneside Council,,manual,False,,Skilled Worker
-Southampton City Council,,manual,False,,Skilled Worker
-Southend-on-Sea Borough Council,,manual,False,,Skilled Worker
-Southwark Council,,manual,False,,Skilled Worker
-Spelthorne Borough Council,,manual,False,,Skilled Worker
-St.Helens Council,,manual,False,,Skilled Worker
-Staffordshire County Council,,manual,False,,Skilled Worker
-Stevenage Borough Council,,manual,False,,Skilled Worker
-Stirling Council,,manual,False,,Skilled Worker
-Stockport Council,,manual,False,,Skilled Worker
-Stockton on Tees Borough Council,,manual,False,,Skilled Worker; Creative Worker
-Stoke-on-Trent City Council,,manual,False,,Skilled Worker
-Suffolk County Council,,manual,False,,Skilled Worker
-Surrey County Council,,manual,False,,Skilled Worker
+Nottinghamshire County Council,https://nottinghamshire.tal.net/vx/lang-en-GB/mobile-0/appcentre-ext/brand-2/candidate/jobboard/vacancy/1/adv/,oleeo,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Nuneaton and Bedworth Borough Council,https://www.nuneatonandbedworth.gov.uk/council/job-vacancies,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Oldham Council,https://apply.greater.jobs/oldham/Home/Job,jobtrain,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Orkney Islands Council,https://myjobscotland.gov.uk/search-jobs?organisation=2623,myjobscotland,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Oxfordshire County Council,https://careers.oxfordshire.gov.uk/jobs,tribepad,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Pembrokeshire County Council,https://jobs.pembrokeshire.gov.uk/ce1098li_webrecruitment/wrd/run/etrec179gf.open?wvid=7472197Xwc&LANG=USA,itrent,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Pendle Borough Council,https://ats-pendle.jgp.co.uk/vacancies,jgp,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Perth & Kinross Council,https://myjobscotland.gov.uk/search-jobs?organisation=2624,myjobscotland,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Peterborough City Council,https://careers.peterborough.gov.uk/jobs/vacancy/find/results/,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Plymouth City Council,https://ce1085li.webitrent.com/ce1085li_webrecruitment/wrd/run/ETREC179GF.open?WVID=04695502K8,itrent,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Pontypridd Town Council,https://www.pontypriddtowncouncil.gov.uk/vacancies,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Portsmouth Local Authority,https://searchjobs.portsmouth.gov.uk/jobs/search,tribepad,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Reading Borough Council,https://reabcli.webitrent.com/reabcli_webrecruitment/wrd/run/ETREC105GF.open?WVID=4412790DAu,itrent,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Reigate and Banstead Borough Council,https://www.reigate-banstead.gov.uk/site/scripts/recruit_jobs.php,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Renfrewshire Council,https://myjobscotland.gov.uk/search-jobs?organisation=2625,myjobscotland,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Rhondda Cynon Taf County Borough Council,https://ce0576li.webitrent.com/ce0576li_webrecruitment/wrd/run/ETREC179GF.open?WVID=6952595vvA,itrent,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+RMBC Council,https://ce0351li.webitrent.com/ce0351li_webrecruitment/wrd/run/ETREC179GF.open?WVID=70298800Qz,itrent,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Rochdale Borough Council,https://apply.greater.jobs/rochdale/Home/Job,jobtrain,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Rother District Council,https://www.rother.gov.uk/jobs/,rother,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Royal Borough of Kingston upon Thames,https://www.kingston.gov.uk/your-council/jobs-and-careers/jobs-at-kingston-council,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Royal Borough of Windsor and Maidenhead,https://rbwmjobs.co.uk/,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Rushcliffe Borough Council,https://www.rushcliffe.gov.uk/about-us/working-for-rbc/jobs/,rushcliffe,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Rushmoor Borough Council,https://rushmoorcareers.tribepad-gro.com/v2/job/search,tribepad,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Rutland County Council,https://rcc.tribepad-gro.com/v2/job/search/,tribepad,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Salford City Council,https://apply.greater.jobs/salford/Home/Job,jobtrain,True,Public careers source. See Council coverage for scan results and limitations.,Creative Worker; Skilled Worker
+Scottish Borders Council,https://myjobscotland.gov.uk/search-jobs?organisation=2626,myjobscotland,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Sefton Metropolitan Borough Council,https://ats-sefton.jgp.co.uk/vacancies,jgp,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Sheffield City Council,https://ce0369li.webitrent.com/ce0369li_webrecruitment/wrd/run/ETREC179GF.open?WVID=658647Iqms,itrent,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Shetland Islands Council,https://myjobscotland.gov.uk/search-jobs?organisation=2628,myjobscotland,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Slough Borough Council,https://www.slough.gov.uk/work-us,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Solihull Metropolitan Borough Council,https://solihull.wm-jobs.co.uk/v2/job/search/,tribepad,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Somerset Council,https://careers.somerset.gov.uk/search/,sap,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+South Ayrshire Council,https://myjobscotland.gov.uk/search-jobs?organisation=2629,myjobscotland,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+South Derbyshire District Council,https://jobs.derbyshire.gov.uk/searchresults.aspx?dep=17184,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+South Gloucestershire Council,https://careers.southglos.gov.uk/jobs,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+South Ribble Borough Council,https://jobs.chorleysouthribble.gov.uk/vacancies/vacancy-search-results.aspx,eploy,True,Shared recruitment portal with Chorley. Check each advert for its employer.,Skilled Worker
+South Tyneside Council,https://www.northeastjobs.org.uk/default.aspx?orgid=89&page=orghome,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Southampton City Council,https://careers.southampton.gov.uk/home.html,hireserve,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Southend-on-Sea Borough Council,https://www.southend.gov.uk/vacancies,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Southwark Council,https://ats-southwarkcareers.jgp.co.uk/vacancies,jgp,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Spelthorne Borough Council,https://ats-spelthorne.jgp.co.uk/vacancies,jgp,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+St.Helens Council,https://jobs.sthelens.gov.uk/Home/Job,jobtrain,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Staffordshire County Council,https://careers.staffordshire.gov.uk/jobs/search,tribepad,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Stevenage Borough Council,https://jobs.stevenage.gov.uk/StevenageBorough/Home,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Stirling Council,https://myjobscotland.gov.uk/search-jobs?organisation=2631,myjobscotland,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Stockport Council,https://apply.greater.jobs/stockport/Home/Job,jobtrain,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
+Stockton on Tees Borough Council,https://www.stockton.gov.uk/job-vacancies/?search=CouncilVacancies,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker; Creative Worker
+Stoke-on-Trent City Council,https://www.stoke.gov.uk/jobs,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Suffolk County Council,https://eoce.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1004/pages/suffolk-county-council/,manual,True,Public careers page. Check manually until an automatic connector is verified.,Skilled Worker
+Surrey County Council,https://recruitment.surreycc.gov.uk/v2/job/search,tribepad,True,Public careers source. See Council coverage for scan results and limitations.,Skilled Worker
 Swale Borough Council,,manual,False,,Skilled Worker
 Swindon Borough Council,,manual,False,,Skilled Worker
 Thanet District Council,,manual,False,,Skilled Worker

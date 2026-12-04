@@ -71,3 +71,14 @@ func TestJointPortalPublishesOneAdvertWithBothCouncils(t *testing.T) {
 		t.Fatal(out)
 	}
 }
+
+func TestDistrictPageReadsAdvertAndOrdinalDeadline(t *testing.T) {
+	s := fixtureScanner(map[string]string{
+		"/about-us/working-for-rbc/jobs/":         `<a href="/about-us/working-for-rbc/jobs/analyst/">Analyst</a><a href="https://other.example/about-us/working-for-rbc/jobs/other/">Other</a>`,
+		"/about-us/working-for-rbc/jobs/analyst/": `<h1>Cookies</h1><main><h1>Analyst</h1><p>Closing Date: Sunday 6th December 2026 Midnight</p><p>Maintain ICT services.</p></main><h1>Site footer</h1>`,
+	})
+	out, ch := s.ScanCouncil(context.Background(), Council{Name: "Rushcliffe", URL: "https://example.org/about-us/working-for-rbc/jobs/", Adapter: "rushcliffe", Confirmed: true})
+	if ch.Status != "checked" || len(out) != 1 || out[0].Title != "Analyst" || out[0].Deadline != "2026-12-06" || strings.Contains(out[0].Description, "Cookies") {
+		t.Fatal(ch, out)
+	}
+}

@@ -101,7 +101,7 @@ func councilPageLinks(n *html.Node, raw, adapter string) pageLinks {
 	base, _ := url.Parse(raw)
 	out := pageLinks{jobs: []string{}}
 	seen := map[string]bool{}
-	patterns := map[string]string{"haringey": `^/jobs/[^/]+/?$`, "hackney": `^/vacancy/[^/]+/?$`, "middevon": `^/your-council/jobs/current-vacancies/[a-z]{2}[0-9]+-[^/]+/?$`}
+	patterns := map[string]string{"rother": `^/jobs/[^/]+/?$`, "rushcliffe": `^/about-us/working-for-rbc/jobs/[^/]+/?$`, "haringey": `^/jobs/[^/]+/?$`, "hackney": `^/vacancy/[^/]+/?$`, "middevon": `^/your-council/jobs/current-vacancies/[a-z]{2}[0-9]+-[^/]+/?$`}
 	pattern := regexp.MustCompile(patterns[adapter])
 	walk(n, func(x *html.Node) {
 		if x.Data != "a" {
@@ -142,8 +142,21 @@ func councilPageDetail(n *html.Node, raw string, c Council) []Job {
 	}
 	title, desc := "", ""
 	walk(n, func(x *html.Node) {
-		if x.Data == "h1" {
+		if x.Data == "h1" && c.Adapter != "rother" && c.Adapter != "rushcliffe" {
 			title = text(x)
+		}
+		if x.Data == "main" && (c.Adapter == "rother" || c.Adapter == "rushcliffe") {
+			walk(x, func(y *html.Node) {
+				if y.Data == "h1" && title == "" {
+					title = text(y)
+				}
+				if c.Adapter == "rother" && y.Data == "article" && hasClass(y, "readspeaker-content") {
+					desc = text(y)
+				}
+			})
+			if c.Adapter == "rushcliffe" {
+				desc = text(x)
+			}
 		}
 		if c.Adapter == "haringey" && hasClass(x, "jobListPage") {
 			desc = text(x)
@@ -156,9 +169,13 @@ func councilPageDetail(n *html.Node, raw string, c Council) []Job {
 		return nil
 	}
 	j := newPageJob(c, raw, title, desc)
-	for _, pattern := range []string{`(?i)closing date\s*:?\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})`, `(?i)closing date\s*:?\s*(\d{1,2}/\d{1,2}/\d{4})`} {
+	for _, pattern := range []string{`(?i)closing date\s*:?\s*(?:[A-Za-z]+\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+\s+\d{4})`, `(?i)closing date\s*:?\s*(\d{1,2}/\d{1,2}/\d{4})`} {
 		if m := regexp.MustCompile(pattern).FindStringSubmatch(desc); len(m) > 1 {
-			j.Deadline = vacancyDate(m[1])
+			dateText := m[1]
+			if len(m) == 3 {
+				dateText += " " + m[2]
+			}
+			j.Deadline = vacancyDate(dateText)
 			if j.Deadline != "" {
 				break
 			}
