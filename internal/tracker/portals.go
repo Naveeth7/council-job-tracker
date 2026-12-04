@@ -215,7 +215,7 @@ func jgpDetail(n *html.Node, raw, council string) []Job {
 	fields := map[string]string{}
 	title, desc, posted := "", "", ""
 	walk(n, func(x *html.Node) {
-		if hasClass(x, "vacancy-title") {
+		if hasClass(x, "vacancy-title") || hasClass(x, "vacancy-view") {
 			walk(x, func(h *html.Node) {
 				if h.Data == "h1" {
 					title = text(h)
@@ -232,7 +232,10 @@ func jgpDetail(n *html.Node, raw, council string) []Job {
 		if hasClass(x, "vacancy-view-section") && desc == "" && !strings.HasPrefix(text(x), "How to apply") {
 			desc = text(x)
 		}
-		if hasClass(x, "vacancy-properties") {
+		if hasClass(x, "vacancy-description") {
+			desc = text(x)
+		}
+		if hasClass(x, "vacancy-properties") || hasClass(x, "vacancy-details") {
 			walk(x, func(li *html.Node) {
 				if li.Data != "li" {
 					return

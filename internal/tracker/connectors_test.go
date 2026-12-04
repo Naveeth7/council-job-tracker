@@ -121,3 +121,14 @@ func TestITrentUnexpectedResponseNotEmptySuccess(t *testing.T) {
 		t.Fatalf("%+v", ch)
 	}
 }
+
+func TestJGPVacancyView(t *testing.T) {
+	s := fixtureScanner(map[string]string{
+		"/vacancies":        `<a href="/vacancies/353794">Senior Policy Planner</a>`,
+		"/vacancies/353794": `<div class="vacancy-view"><h1>Senior Policy Planner</h1><div class="vacancy-details"><ul><li><strong>Employer:</strong> Brentwood Borough Council</li><li><strong>Closing Date:</strong> 10/01/2027 at 23:56</li></ul></div><div class="vacancy-description"><p>Maintain the digital planning service.</p></div></div>`,
+	})
+	jobs, check := s.ScanCouncil(context.Background(), Council{Name: "Brentwood Borough Council", URL: "https://ats-brentwood.jgp.co.uk/vacancies", Adapter: "jgp", Confirmed: true})
+	if check.Status != "checked" || len(jobs) != 1 || jobs[0].Deadline != "2027-01-10" || jobs[0].Description != "Maintain the digital planning service." || jobs[0].Employer != "Brentwood Borough Council" {
+		t.Fatalf("jobs=%+v check=%+v", jobs, check)
+	}
+}
