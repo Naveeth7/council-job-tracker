@@ -51,3 +51,19 @@ func TestAccessDenialIsNotRetried(t *testing.T) {
 		t.Fatalf("%v calls=%d", e, calls)
 	}
 }
+
+func TestRobotsGlobalDelayKeepsAccessRules(t *testing.T) {
+	s := fixtureScanner(nil)
+	s.Client.Transport = fixtureTransport(func(r *http.Request) (*http.Response, error) {
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader("Crawl-delay: 10\nUser-agent: *\nDisallow: /private\n")), Request: r}, nil
+	})
+	if err := s.allowed(context.Background(), "https://jobs.example.org/public"); err != nil {
+		t.Fatal(err)
+	}
+	if delay := s.robotsDelays["https://jobs.example.org"]; delay.Seconds() != 10 {
+		t.Fatalf("crawl delay = %s", delay)
+	}
+	if err := s.allowed(context.Background(), "https://jobs.example.org/private"); err == nil {
+		t.Fatal("robots exclusion lost")
+	}
+}

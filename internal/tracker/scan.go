@@ -12,6 +12,7 @@ import (
 	"net/http/cookiejar"
 	"net/url"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -23,12 +24,13 @@ type Scanner struct {
 	Delay             time.Duration
 	MaxPages, MaxJobs int
 	robots            map[string]*robotstxt.RobotsData
+	robotsDelays      map[string]time.Duration
 	OnCheck           func(Check)
 }
 
 func NewScanner() *Scanner {
 	jar, _ := cookiejar.New(nil)
-	return &Scanner{Client: &http.Client{Timeout: 25 * time.Second, Jar: jar}, Delay: 500 * time.Millisecond, MaxPages: 100, MaxJobs: 1000, robots: map[string]*robotstxt.RobotsData{}}
+	return &Scanner{Client: &http.Client{Timeout: 25 * time.Second, Jar: jar}, Delay: 500 * time.Millisecond, MaxPages: 100, MaxJobs: 1000, robots: map[string]*robotstxt.RobotsData{}, robotsDelays: map[string]time.Duration{}}
 }
 func (s *Scanner) allowed(ctx context.Context, raw string) error {
 	u, e := url.Parse(raw)
@@ -70,7 +72,12 @@ func (s *Scanner) allowed(ctx context.Context, raw string) error {
 		if status == 404 {
 			data, e = robotstxt.FromStatusAndBytes(404, nil)
 		} else {
+			var delay time.Duration
+			b, delay = normalizeRobotsPreamble(b)
 			data, e = robotstxt.FromBytes(b)
+			if delay > 0 {
+				s.robotsDelays[origin] = delay
+			}
 		}
 		if e != nil {
 			return errors.New("could not parse robots.txt")
@@ -93,11 +100,13 @@ func (s *Scanner) requestData(ctx context.Context, raw string, form url.Values, 
 	if e := s.allowed(ctx, raw); e != nil {
 		return nil, e
 	}
+	u, _ := url.Parse(raw)
+	delay := max(s.Delay, s.robotsDelays[u.Scheme+"://"+u.Host])
 	for attempt := 0; attempt < 3; attempt++ {
 		select {
 		case <-ctx.Done():
 			return nil, ctx.Err()
-		case <-time.After(s.Delay * time.Duration(1<<attempt)):
+		case <-time.After(delay * time.Duration(1<<attempt)):
 		}
 		method := "GET"
 		var body io.Reader
@@ -417,3 +426,29 @@ func (s *Scanner) Run(ctx context.Context, councils []Council, state *State, now
 	return report
 }
 func NormalizeName(s string) string { return strings.Join(strings.Fields(strings.ToLower(s)), " ") }
+
+// Some WordPress sites publish a global Crawl-delay ahead of the first group.
+// Retain that delay separately while leaving the access rules untouched.
+func normalizeRobotsPreamble(body []byte) ([]byte, time.Duration) {
+	lines := strings.Split(string(body), "\n")
+	var delay time.Duration
+	for i, line := range lines {
+		field, value, ok := strings.Cut(strings.TrimSpace(strings.SplitN(line, "#", 2)[0]), ":")
+		if !ok {
+			continue
+		}
+		if strings.EqualFold(strings.TrimSpace(field), "User-agent") {
+			break
+		}
+		if !strings.EqualFold(strings.TrimSpace(field), "Crawl-delay") {
+			continue
+		}
+		seconds, err := strconv.ParseUint(strings.TrimSpace(value), 10, 31)
+		if err != nil || seconds > 86400 {
+			continue
+		}
+		delay = max(delay, time.Duration(seconds)*time.Second)
+		lines[i] = ""
+	}
+	return []byte(strings.Join(lines, "\n")), delay
+}
