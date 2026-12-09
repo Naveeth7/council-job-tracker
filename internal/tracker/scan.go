@@ -256,6 +256,11 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 			break
 		}
 		ls := links(n, next, c.Adapter)
+		if c.Adapter == "castlepoint" {
+			for u, job := range castlePointDates(n, next) {
+				feedJobs[u] = job
+			}
+		}
 		if c.Adapter == "haringey" || c.Adapter == "hackney" || c.Adapter == "middevon" || c.Adapter == "rother" || c.Adapter == "rushcliffe" {
 			ls = councilPageLinks(n, next, c.Adapter)
 		}
@@ -316,6 +321,9 @@ func (s *Scanner) ScanCouncil(ctx context.Context, c Council) ([]Job, Check) {
 			continue
 		}
 		jobs := parseJobs(n, raw, c.Name)
+		if c.Adapter == "castlepoint" {
+			jobs = castlePointDetail(n, raw, c, feedJobs[raw].Deadline)
+		}
 		if c.Adapter == "derbyshire" && len(jobs) == 0 {
 			jobs = derbyshireDetail(n, raw, c.Name)
 		}
