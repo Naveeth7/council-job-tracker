@@ -100,6 +100,24 @@ func (s *Scanner) scanITrent(ctx context.Context, c Council) ([]Job, Check) {
 		return fail("Public vacancy search returned an unexpected response; field names: " + strings.Join(keys, ", "))
 	}
 	var searchFields map[string]json.RawMessage
+	if json.Unmarshal(fields["search"], &searchFields) == nil && string(searchFields["total_rec"]) == `""` {
+		var labels map[string]string
+		results := strings.Join(strings.Fields(string(fields["results"])), "")
+		// The public UI treats an empty results collection as no matches.
+		// Require the provider's empty-board wording and no record range.
+		emptyRange := func(raw json.RawMessage) bool {
+			return string(raw) == `""` || string(raw) == "0" || string(raw) == `"0"`
+		}
+		if (results == "{}" || results == "[]") &&
+			emptyRange(searchFields["rec_from"]) && emptyRange(searchFields["rec_to"]) &&
+			json.Unmarshal(fields["text"], &labels) == nil &&
+			strings.EqualFold(strings.TrimSpace(labels["message"]), "Unfortunately, there are no jobs currently available") {
+			ch.Status = "checked"
+			ch.Message = "The public iTrent board returned no vacancies."
+			return nil, ch
+		}
+	}
+
 	if json.Unmarshal(fields["search"], &searchFields) != nil || len(searchFields["total_rec"]) == 0 || string(searchFields["total_rec"]) == "null" || string(searchFields["total_rec"]) == `""` {
 		return fail("Public vacancy search did not provide a valid total")
 	}
